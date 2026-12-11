@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纵横 · 线性代数之书</title>
+  <meta name="description" content="一部关于线性代数的互动之书。卷一 · 变换（GPS 定位）、卷二 · 不变（网页排名）、卷三 · 最近（基因画出欧洲地图），附卷 · 空间（幻方有多少种）。">
+  <script>
+    // 书名、印章、存档键（引擎读取）；首帧前确定主题，避免闪烁
+    window.BOOK_META = { key: 'zongheng.save.v1', name: '纵横', seal: '纵' };
+    try {
+      var s = JSON.parse(localStorage.getItem('zongheng.save.v1') || '{}');
+      document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 核心（与《瞬息》同一套引擎） -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/plot.js"></script>
+  <script src="js/core/widgets.js"></script>
+  <script src="js/core/engine.js"></script>
+  <script src="js/core/film.js"></script>
+
+  <!-- 卷一 · 变换：分卷定义、共用工具、章节（顺序即地图顺序）、长镜头 -->
+  <script src="js/v1/shared.js"></script>
+  <script src="js/v1/volume.js"></script>
+  <script src="js/v1/c0-gps.js"></script>
+  <script src="js/v1/c1-vectors.js"></script>
+  <script src="js/v1/c2-span.js"></script>
+  <script src="js/v1/c3-matrix.js"></script>
+  <script src="js/v1/c4-compose.js"></script>
+  <script src="js/v1/c5-det.js"></script>
+  <script src="js/v1/c6-elim.js"></script>
+  <script src="js/v1/c7-inverse.js"></script>
+  <script src="js/v1/c8-fix.js"></script>
+  <script src="js/v1/films/f1-vectors.js"></script>
+  <script src="js/v1/films/f2-span.js"></script>
+  <script src="js/v1/films/f3-matrix.js"></script>
+  <script src="js/v1/films/f4-compose.js"></script>
+  <script src="js/v1/films/f5-det.js"></script>
+  <script src="js/v1/films/f6-elim.js"></script>
+  <script src="js/v1/films/f7-inverse.js"></script>
+  <script src="js/v1/films/f8-fix.js"></script>
+
+  <!-- 卷二 · 不变：共用工具、分卷定义、章节、长镜头 -->
+  <script src="js/v2/shared.js"></script>
+  <script src="js/v2/volume.js"></script>
+  <script src="js/v2/c0-web.js"></script>
+  <script src="js/v2/c1-coords.js"></script>
+  <script src="js/v2/c2-eigen.js"></script>
+  <script src="js/v2/c3-chareq.js"></script>
+  <script src="js/v2/c4-diag.js"></script>
+  <script src="js/v2/c5-dynamics.js"></script>
+  <script src="js/v2/c6-markov.js"></script>
+  <script src="js/v2/c7-perron.js"></script>
+  <script src="js/v2/c8-surfer.js"></script>
+  <script src="js/v2/films/f1-coords.js"></script>
+  <script src="js/v2/films/f2-eigen.js"></script>
+  <script src="js/v2/films/f3-chareq.js"></script>
+  <script src="js/v2/films/f4-diag.js"></script>
+  <script src="js/v2/films/f5-dynamics.js"></script>
+  <script src="js/v2/films/f6-markov.js"></script>
+  <script src="js/v2/films/f7-perron.js"></script>
+  <script src="js/v2/films/f8-surfer.js"></script>
+
+  <!-- 卷三 · 最近：共用工具、分卷定义、章节、长镜头 -->
+  <script src="js/v3/shared.js"></script>
+  <script src="js/v3/volume.js"></script>
+  <script src="js/v3/c0-dna.js"></script>
+  <script src="js/v3/c1-inner.js"></script>
+  <script src="js/v3/c2-proj.js"></script>
+  <script src="js/v3/c3-lsq.js"></script>
+  <script src="js/v3/c4-ortho.js"></script>
+  <script src="js/v3/c5-spectral.js"></script>
+  <script src="js/v3/c6-svd.js"></script>
+  <script src="js/v3/c7-faces.js"></script>
+  <script src="js/v3/c8-pca.js"></script>
+  <script src="js/v3/films/f1-inner.js"></script>
+  <script src="js/v3/films/f2-proj.js"></script>
+  <script src="js/v3/films/f3-lsq.js"></script>
+  <script src="js/v3/films/f4-ortho.js"></script>
+  <script src="js/v3/films/f5-spectral.js"></script>
+  <script src="js/v3/films/f6-svd.js"></script>
+  <script src="js/v3/films/f7-faces.js"></script>
+  <script src="js/v3/films/f8-pca.js"></script>
+
+  <!-- 附卷 · 空间：共用工具、分卷定义、章节、长镜头 -->
+  <script src="js/v4/shared.js"></script>
+  <script src="js/v4/volume.js"></script>
+  <script src="js/v4/c0-loshu.js"></script>
+  <script src="js/v4/c1-spaces.js"></script>
+  <script src="js/v4/c2-subspace.js"></script>
+  <script src="js/v4/c3-kernel.js"></script>
+  <script src="js/v4/c4-dim.js"></script>
+  <script src="js/v4/c5-sum.js"></script>
+  <script src="js/v4/c6-four.js"></script>
+  <script src="js/v4/c7-invariant.js"></script>
+  <script src="js/v4/c8-magic.js"></script>
+  <script src="js/v4/films/f1-spaces.js"></script>
+  <script src="js/v4/films/f2-subspace.js"></script>
+  <script src="js/v4/films/f3-kernel.js"></script>
+  <script src="js/v4/films/f4-dim.js"></script>
+  <script src="js/v4/films/f5-sum.js"></script>
+  <script src="js/v4/films/f6-four.js"></script>
+  <script src="js/v4/films/f7-invariant.js"></script>
+  <script src="js/v4/films/f8-magic.js"></script>
+
+  <script>Book.start();</script>
+</body>
+</html>

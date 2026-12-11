@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>瞬息 · 微积分之书</title>
+  <meta name="description" content="一部关于变化与累积的互动之书：卷一微分（极限、导数到泰勒展开），卷二积分（定积分、基本定理到钟形曲线下的面积）。">
+  <script>
+    // 首帧前确定主题，避免闪烁
+    try {
+      var s = JSON.parse(localStorage.getItem('shunxi.save.v1') || '{}');
+      document.documentElement.dataset.theme = s.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) { /* ignore */ }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- 核心 -->
+  <script src="js/core/util.js"></script>
+  <script src="js/core/plot.js"></script>
+  <script src="js/core/widgets.js"></script>
+  <script src="js/core/engine.js"></script>
+  <script src="js/core/film.js"></script>
+
+
+  <!-- 卷一 · 微分：章节（顺序即地图顺序） -->
+  <script src="js/chapters/ch0-prologue.js"></script>
+  <script src="js/chapters/ch1-limit.js"></script>
+  <script src="js/chapters/ch2-velocity.js"></script>
+  <script src="js/chapters/ch3-tangent.js"></script>
+  <script src="js/chapters/ch4-differential.js"></script>
+  <script src="js/chapters/ch5-functions.js"></script>
+  <script src="js/chapters/ch6-rules.js"></script>
+  <script src="js/chapters/ch7-extrema.js"></script>
+  <script src="js/chapters/ch8-taylor.js"></script>
+
+  <!-- 长镜头（插入到各章；Book.film 会把它们放进指定位置） -->
+  <script src="js/films/f1-limit.js"></script>
+  <script src="js/films/f2-velocity.js"></script>
+  <script src="js/films/f3-tangent.js"></script>
+  <script src="js/films/f4-differential.js"></script>
+  <script src="js/films/f5-functions.js"></script>
+  <script src="js/films/f6-rules.js"></script>
+  <script src="js/films/f7-extrema.js"></script>
+  <script src="js/films/f8-taylor.js"></script>
+
+  <!-- 卷二 · 积分：分卷定义、共用工具、章节、长镜头 -->
+  <script src="js/vol2/volume.js"></script>
+  <script src="js/vol2/shared.js"></script>
+  <script src="js/vol2/c0-galton.js"></script>
+  <script src="js/vol2/c1-riemann.js"></script>
+  <script src="js/vol2/c2-integral.js"></script>
+  <script src="js/vol2/c3-ftc.js"></script>
+  <script src="js/vol2/c4-antideriv.js"></script>
+  <script src="js/vol2/c5-volume.js"></script>
+  <script src="js/vol2/c6-improper.js"></script>
+  <script src="js/vol2/c7-gauss.js"></script>
+  <script src="js/vol2/c8-series.js"></script>
+  <script src="js/vol2/films/g1-riemann.js"></script>
+  <script src="js/vol2/films/g2-integral.js"></script>
+  <script src="js/vol2/films/g3-ftc.js"></script>
+  <script src="js/vol2/films/g4-antideriv.js"></script>
+  <script src="js/vol2/films/g5-volume.js"></script>
+  <script src="js/vol2/films/g6-improper.js"></script>
+  <script src="js/vol2/films/g7-gauss.js"></script>
+  <script src="js/vol2/films/g8-series.js"></script>
+
+  <script>Book.start();</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+# 2022 FIFA World Cup (Qatar) — all 64 matches. Source: Wikipedia, "2022 FIFA World Cup" group pages A–H, knockout stage, and final pages (retrieved 2026-12-10).
+# Columns: stage, date, teamA, goalsA_90, goalsB_90, goalsA_aet, goalsB_aet, pens (A scored/taken - B scored/taken), teamB
+# 90-minute totals: 168 goals; after extra time: 172. Shootout kicks: 26 scored of 41 taken.
+# Group-stage rows other than the first match of each group were reconciled from summaries; totals check against 172. Re-verify before publishing.
+A	2022-11-20	Qatar	0	2	-	-	-	Ecuador
+A	2022-11-21	Senegal	0	2	-	-	-	Netherlands
+A	2022-11-25	Qatar	1	3	-	-	-	Senegal
+A	2022-11-25	Netherlands	1	1	-	-	-	Ecuador
+A	2022-11-29	Ecuador	1	2	-	-	-	Senegal
+A	2022-11-29	Netherlands	2	0	-	-	-	Qatar
+B	2022-11-21	England	6	2	-	-	-	Iran
+B	2022-11-21	United States	1	1	-	-	-	Wales
+B	2022-11-25	Wales	0	2	-	-	-	Iran
+B	2022-11-25	England	0	0	-	-	-	United States
+B	2022-11-29	Wales	0	3	-	-	-	England
+B	2022-11-29	Iran	0	1	-	-	-	United States
+C	2022-11-22	Argentina	1	2	-	-	-	Saudi Arabia
+C	2022-11-22	Mexico	0	0	-	-	-	Poland
+C	2022-11-26	Poland	2	0	-	-	-	Saudi Arabia
+C	2022-11-26	Argentina	2	0	-	-	-	Mexico
+C	2022-11-30	Poland	0	2	-	-	-	Argentina
+C	2022-11-30	Saudi Arabia	1	2	-	-	-	Mexico
+D	2022-11-22	Denmark	0	0	-	-	-	Tunisia
+D	2022-11-22	France	4	1	-	-	-	Australia
+D	2022-11-26	Tunisia	0	1	-	-	-	Australia
+D	2022-11-26	France	2	1	-	-	-	Denmark
+D	2022-11-30	Australia	1	0	-	-	-	Denmark
+D	2022-11-30	Tunisia	1	0	-	-	-	France
+E	2022-11-23	Germany	1	2	-	-	-	Japan
+E	2022-11-23	Spain	7	0	-	-	-	Costa Rica
+E	2022-11-27	Japan	0	1	-	-	-	Costa Rica
+E	2022-11-27	Spain	1	1	-	-	-	Germany
+E	2022-12-01	Japan	2	1	-	-	-	Spain
+E	2022-12-01	Costa Rica	2	4	-	-	-	Germany
+F	2022-11-23	Morocco	0	0	-	-	-	Croatia
+F	2022-11-23	Belgium	1	0	-	-	-	Canada
+F	2022-11-27	Belgium	0	2	-	-	-	Morocco
+F	2022-11-27	Croatia	4	1	-	-	-	Canada
+F	2022-12-01	Croatia	0	0	-	-	-	Belgium
+F	2022-12-01	Canada	1	2	-	-	-	Morocco
+G	2022-11-24	Switzerland	1	0	-	-	-	Cameroon
+G	2022-11-24	Brazil	2	0	-	-	-	Serbia
+G	2022-11-28	Cameroon	3	3	-	-	-	Serbia
+G	2022-11-28	Brazil	1	0	-	-	-	Switzerland
+G	2022-12-02	Serbia	2	3	-	-	-	Switzerland
+G	2022-12-02	Cameroon	1	0	-	-	-	Brazil
+H	2022-11-24	Uruguay	0	0	-	-	-	South Korea
+H	2022-11-24	Portugal	3	2	-	-	-	Ghana
+H	2022-11-28	South Korea	2	3	-	-	-	Ghana
+H	2022-11-28	Portugal	2	0	-	-	-	Uruguay
+H	2022-12-02	Ghana	0	2	-	-	-	Uruguay
+H	2022-12-02	South Korea	2	1	-	-	-	Portugal
+R16	2022-12-03	Netherlands	3	1	-	-	-	United States
+R16	2022-12-03	Argentina	2	1	-	-	-	Australia
+R16	2022-12-04	France	3	1	-	-	-	Poland
+R16	2022-12-04	England	3	0	-	-	-	Senegal
+R16	2022-12-05	Japan	1	1	1	1	1/4-3/4	Croatia
+R16	2022-12-05	Brazil	4	1	-	-	-	South Korea
+R16	2022-12-06	Morocco	0	0	0	0	3/4-0/3	Spain
+R16	2022-12-06	Portugal	6	1	-	-	-	Switzerland
+QF	2022-12-09	Croatia	0	0	1	1	4/4-2/4	Brazil
+QF	2022-12-09	Netherlands	2	2	2	2	3/5-4/5	Argentina
+QF	2022-12-10	Morocco	1	0	-	-	-	Portugal
+QF	2022-12-10	England	1	2	-	-	-	France
+SF	2022-12-13	Argentina	3	0	-	-	-	Croatia
+SF	2022-12-14	France	2	0	-	-	-	Morocco
+3rd	2022-12-17	Croatia	2	1	-	-	-	Morocco
+F	2022-12-18	Argentina	2	2	3	3	4/4-2/4	France

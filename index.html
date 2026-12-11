@@ -1,961 +1,567 @@
-
 <!doctype html>
-<html lang="zh" class="no-js">
-  <head>
-    
-      <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width,initial-scale=1">
-      
-        <meta name="description" content="清华大学数学课程学习指南旨在帮助本科生学习微积分、线性代数等基础课程，减小信息壁垒和资源短缺造成的不必要困难。">
-      
-      
-        <meta name="author" content="LagrangeKMnO4">
-      
-      
-        <link rel="canonical" href="https://mathloveyou.github.io/">
-      
-      
-      
-        <link rel="next" href="main/about/">
-      
-      
-      <link rel="icon" href="assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.5.2, mkdocs-material-9.3.1">
-    
-    
-      
-        <title>Welcome to this MathLoveYou! - 清华大学数学课程学习指南</title>
-      
-    
-    
-      <link rel="stylesheet" href="assets/stylesheets/main.046329b4.min.css">
-      
-      
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mathplayground — 你的数学书，可以不只是一本书</title>
+  <meta name="description" content="mathplayground：会动、可以交互的数学书。《瞬息 · 微积分》《纵横 · 线性代数》《偶然 · 概率论》。">
+  <meta name="theme-color" content="#0c0e13">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0e13'/%3E%3Cpath d='M12 44 C 22 44, 26 18, 34 18 S 46 40, 52 40' stroke='%23E7C27A' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@400;500&display=swap">
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --bg-2: #12151c;
+      --ink: #ece6d8;
+      --ink-2: #b9b2a3;
+      --muted: #7d786d;
+      --gold: #e7c27a;
+      --gold-2: #c99a44;
+      --paper: #f4f1ea;
+      --paper-ink: #1d1d1f;
+      --accent: #d9583e;
+      --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+      --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      --latin: "Fraunces", "Iowan Old Style", "Palatino", Georgia, serif;
+      --ease: cubic-bezier(.16, .84, .24, 1);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 700px at 50% -10%, rgba(231, 194, 122, .10), transparent 60%),
+        radial-gradient(900px 600px at 90% 30%, rgba(60, 100, 170, .10), transparent 60%),
+        radial-gradient(900px 600px at 5% 60%, rgba(190, 70, 50, .08), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
 
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 1; }
 
-    
-    
-      
-    
-    
-      
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Fira+Sans:300,300i,400,400i,700,700i%7CFira+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Fira Sans";--md-code-font:"Fira Mono"}</style>
-      
-    
-    
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
-    
-      
-
-    
-    
-    
-  </head>
-  
-  
-    <body dir="ltr">
-  
-    
-    
-      <script>var palette=__md_get("__palette");if(palette&&"object"==typeof palette.color)for(var key of Object.keys(palette.color))document.body.setAttribute("data-md-color-"+key,palette.color[key])</script>
-    
-    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
-    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
-    <div data-md-component="skip">
-      
-    </div>
-    <div data-md-component="announce">
-      
-    </div>
-    
-    
-      
-
-<header class="md-header" data-md-component="header">
-  <nav class="md-header__inner md-grid" aria-label="页眉">
-    <a href="." title="清华大学数学课程学习指南" class="md-header__button md-logo" aria-label="清华大学数学课程学习指南" data-md-component="logo">
-      
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
-
-    </a>
-    <label class="md-header__button md-icon" for="__drawer">
-      
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
-    </label>
-    <div class="md-header__title" data-md-component="header-title">
-      <div class="md-header__ellipsis">
-        <div class="md-header__topic">
-          <span class="md-ellipsis">
-            清华大学数学课程学习指南
-          </span>
-        </div>
-        <div class="md-header__topic" data-md-component="header-topic">
-          <span class="md-ellipsis">
-            
-              Welcome to this MathLoveYou!
-            
-          </span>
-        </div>
-      </div>
-    </div>
-    
-    
-    
-      <label class="md-header__button md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-      </label>
-      <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="查找">
-        
-        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
-        </button>
-      </nav>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            正在初始化搜索引擎
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-    
-    
-      <div class="md-header__source">
-        <a href="https://github.com/mathloveyou/mathloveyou.github.io" title="前往仓库" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
-  </div>
-  <div class="md-source__repository">
-    mathloveyou
-  </div>
-</a>
-      </div>
-    
-  </nav>
-  
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-        
-          
-            
-<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
-  <div class="md-grid">
-    <ul class="md-tabs__list">
-      
-        
-  
-  
-    
-  
-  
-    
-    
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="." class="md-tabs__link">
-          
-  
-    
-  
-  首页
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="overview/overview/" class="md-tabs__link">
-          
-  
-    
-  
-  新生指南
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="course/caculus/" class="md-tabs__link">
-          
-  
-    
-  
-  课程纵览
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="calculus/ch1/" class="md-tabs__link">
-          
-  
-    
-  
-  微积分葵花宝典
-
-        </a>
-      </li>
-    
-  
-
-      
-        
-  
-  
-  
-    
-    
-      <li class="md-tabs__item">
-        <a href="talks/qanda/" class="md-tabs__link">
-          
-  
-    
-  
-  作者杂谈
-
-        </a>
-      </li>
-    
-  
-
-      
-    </ul>
-  </div>
-</nav>
-          
-        
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-            
-              
-              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-
-  
-
-
-<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
-  <label class="md-nav__title" for="__drawer">
-    <a href="." title="清华大学数学课程学习指南" class="md-nav__button md-logo" aria-label="清华大学数学课程学习指南" data-md-component="logo">
-      
-  
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
-
-    </a>
-    清华大学数学课程学习指南
-  </label>
-  
-    <div class="md-nav__source">
-      <a href="https://github.com/mathloveyou/mathloveyou.github.io" title="前往仓库" class="md-source" data-md-component="source">
-  <div class="md-source__icon md-icon">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2023 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
-  </div>
-  <div class="md-source__repository">
-    mathloveyou
-  </div>
-</a>
-    </div>
-  
-  <ul class="md-nav__list" data-md-scrollfix>
-    
-      
-      
-  
-  
-    
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
-      
-        
-        
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked>
-        
-          
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="." class="md-nav__link md-nav__link--active">
-              
-  
-  <span class="md-ellipsis">
-    首页
-  </span>
-  
-
-            </a>
-            
-              <label class="md-nav__link md-nav__link--active" for="__nav_1">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            首页
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="main/about/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    读者须知
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="main/post/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    投稿邀请
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="main/feedback/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    反馈和加入
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="main/log/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    更新与维护
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
-        
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    新生指南
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            新生指南
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="overview/overview/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    综述
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="overview/method/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    学习方略
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-    
-    
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
-        
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    课程纵览
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            课程纵览
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="course/caculus/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    微积分
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="course/linearalgebra/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    线性代数
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="course/probability/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    概率论
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
-        
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    微积分葵花宝典
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            微积分葵花宝典
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="calculus/ch1/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    实数与极限
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-    
-    
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
-            
-  
-  <span class="md-ellipsis">
-    作者杂谈
-  </span>
-  
-
-            <span class="md-nav__icon md-icon"></span>
-          </label>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            作者杂谈
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-                
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="talks/qanda/" class="md-nav__link">
-        
-  
-  <span class="md-ellipsis">
-    答疑周记
-  </span>
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-  </ul>
-</nav>
-                  </div>
-                </div>
-              </div>
-            
-            
-              
-              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
-                <div class="md-sidebar__scrollwrap">
-                  <div class="md-sidebar__inner">
-                    
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-</nav>
-                  </div>
-                </div>
-              </div>
-            
-          
-          
-            <div class="md-content" data-md-component="content">
-              <article class="md-content__inner md-typeset">
-                
-                  
-
-  
-  
-
-
-  <h1>Welcome to this MathLoveYou!</h1>
-
-<p>欢迎来到数学公共基础课的学习指南！这是一本主要面向<strong>为大一非数学类</strong>同学编写的数学基础课的学习指南，同时也是一个学徒写给学徒的学习指南。作者本人是一名普通的数学专业本科生，同时由于各种原因也学过工科院系的数学基础课，并在志愿工作中对不同院系的数学基础课均有或多或少的了解，无论是自己在学习过程中遇到的困难，还是在与同学交流答疑过程中收获到的反馈，都使我对数学基础课的学习有了不同角度的理解和感悟，让我有了编写此指南的想法。</p>
-<p>指南类文档在大学校园中并不鲜见，无论是<a href="https://docs.qq.com/doc/p/aec47ed20c2170d9f680ceaaf81b2b0c8aa7a2a9">北大数院学习指南</a>，还是<a href="https://survivesjtu.gitbook.io/survivesjtumanual/">上海交通大学的生存指南</a>、<a href="https://docs.net9.org/">清华大学计算机系科协文档</a>、<a href="https://www.csdiy.wiki">北大计算机自学指南</a>等等，都在减少新生入学信息差、提高学习效率、丰富学习资源和途径等方面提供了巨大的帮助。但在我校公共基础数学课领域，这样的指南仍处于虚位以待的状态。毕竟，大学生活中学习仍然是极为重要的部分，很多同学在大一学习数学（包括其他课程）时难得其道，走了本可以少走的弯路。<strong>尽管大学阶段学会自己寻找资源是必备技能</strong>，但对于大一新生同学而言，给予一定的指导仍然是必要的，因此整理一份过来人的经验之谈很有意义。本指南谨以通过个人的亲身经历与各方咨询，冀以通过学习指南的方式为大一学习数学基础课的同学们提供相对全面的帮助和引导，减少在学习过程中由于信息差和资源不足带来的不必要的效率损失和苦恼。</p>
-<p>本网站基于对大一公共数学课的内容讲解、学习路径与方法等内容创建，目前以大一年级的微积分、线代及同类型数学科目为主，正在筹备高年级数学公共课相关内容的建设，也可能在将来扩展数学专业课、甚至其他专业课的内容建设，敬请期待。在阅读本网站之前，为了优化阅读体验，可以先阅读一下<a href="\main\about">读者须知</a>以根据个人情况获得更好的阅读体验。如果您觉得该网站对您有帮助，非常感谢您能够给周围的同学宣传一下该网站，我们由衷地感谢您的支持。</p>
-<p>本网站在创建过程中参考了<a href="https://www.csdiy.wiki">北大计算机自学指南</a>、<a href="https://thu-stat-wiki.github.io/">清华大学统计wiki</a>等相关网站，感谢前人提供的优秀范例。</p>
-
-
-
-
-
-  <h2 id="__comments">评论</h2>
-  <!-- Insert generated snippet here -->
-  <script src="https://giscus.app/client.js"
-  data-repo="mathloveyou/mathloveyou.github.io"
-  data-repo-id="R_kgDOKMMg6w"
-  data-category="Announcements"
-  data-category-id="DIC_kwDOKMMg684CY6u-"
-  data-mapping="pathname"
-  data-strict="0"
-  data-reactions-enabled="1"
-  data-emit-metadata="0"
-  data-input-position="bottom"
-  data-theme="preferred_color_scheme"
-  data-lang="zh-CN"
-  crossorigin="anonymous"
-  async>
-</script>
-  <!-- Synchronize Giscus theme with palette -->
-  <script>
-    var giscus = document.querySelector("script[src*=giscus]")
-
-    /* Set palette on initial load */
-    var palette = __md_get("__palette")
-    if (palette && typeof palette.color === "object") {
-      var theme = palette.color.scheme === "slate" ? "dark" : "light"
-      giscus.setAttribute("data-theme", theme) 
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+      padding: clamp(56px, 11vh, 120px) 20px 40px;
+      text-align: center;
+    }
+    .eyebrow {
+      font-family: var(--latin); font-style: italic; font-weight: 400;
+      letter-spacing: .32em; text-transform: lowercase;
+      color: var(--gold); opacity: .8; font-size: 13px;
+      display: flex; align-items: center; gap: 14px;
+      animation: rise 1.2s var(--ease) both;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 42px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .eyebrow::after { transform: scaleX(-1); }
+    h1 {
+      margin: 22px 0 0;
+      font-family: var(--latin);
+      font-weight: 300; font-variation-settings: "opsz" 144;
+      font-size: clamp(48px, 10.5vw, 132px);
+      line-height: .95; letter-spacing: -.035em;
+    }
+    h1 .w { display: inline-block; white-space: nowrap; }
+    h1 .ch {
+      display: inline-block;
+      background: linear-gradient(180deg, #fff6e2 0%, var(--gold) 55%, var(--gold-2) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: drop 1.1s var(--ease) both;
+      animation-delay: calc(var(--i) * 45ms + 150ms);
+    }
+    h1 .it { font-style: italic; font-weight: 400; }
+    .subtitle {
+      margin: 26px 0 0;
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(18px, 2.6vw, 28px);
+      letter-spacing: .12em; color: var(--ink);
+      animation: rise 1.2s var(--ease) .9s both;
+    }
+    .subtitle em { font-style: normal; color: var(--gold); position: relative; }
+    .subtitle em::after {
+      content: ""; position: absolute; left: 0; right: .12em; bottom: -6px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      transform-origin: left; animation: line 1.4s var(--ease) 1.6s both;
     }
 
-    /* Register event handlers after documented loaded */
-    document.addEventListener("DOMContentLoaded", function() {
-      var ref = document.querySelector("[data-md-component=palette]")
-      ref.addEventListener("change", function() {
-        var palette = __md_get("__palette")
-        if (palette && typeof palette.color === "object") {
-          var theme = palette.color.scheme === "slate" ? "dark" : "light"
+    /* ---------- shelf ---------- */
+    .shelf {
+      margin-top: clamp(48px, 9vh, 92px);
+      display: flex; justify-content: center; align-items: flex-start;
+      gap: clamp(28px, 6vw, 84px);
+      flex-wrap: wrap;
+      position: relative;
+      padding-bottom: 30px;
+      animation: rise 1.4s var(--ease) 1.1s both;
+    }
+    .shelf::after {
+      content: ""; position: absolute; left: 50%; top: 300px; transform: translateX(-50%); z-index: -1;
+      width: min(1040px, 96vw); height: 14px; border-radius: 3px;
+      background: linear-gradient(180deg, #3a2f22, #1d1711 70%);
+      box-shadow: 0 1px 0 rgba(231, 194, 122, .25) inset, 0 30px 60px -10px rgba(0, 0, 0, .8), 0 0 80px rgba(231, 194, 122, .08);
+    }
+    .item { display: flex; flex-direction: column; align-items: center; text-decoration: none; width: 236px; }
+    .scene { width: 210px; height: 296px; perspective: 1400px; margin-bottom: 26px; }
+    .book {
+      --t: 34px;
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateY(26deg) rotateX(2deg);
+      transition: transform .9s var(--ease);
+    }
+    .item:hover .book, .item:focus-visible .book { transform: rotateY(6deg) rotateX(4deg) translateY(-14px); }
+    .item:focus-visible { outline: none; }
+    .item:focus-visible .cover { box-shadow: 0 0 0 2px var(--gold); }
 
-          /* Instruct Giscus to change theme */
-          var frame = document.querySelector(".giscus-frame")
-          frame.contentWindow.postMessage(
-            { giscus: { setConfig: { theme } } },
-            "https://giscus.app"
-          )
-        }
-      })
-    })
-  </script>
+    .face { position: absolute; inset: 0; border-radius: 2px 6px 6px 2px; }
+    .cover {
+      transform-origin: left center;
+      transform: translateZ(calc(var(--t) / 2));
+      transition: transform 1s var(--ease);
+      background:
+        radial-gradient(120% 80% at 80% 0%, rgba(255, 255, 255, .16), transparent 55%),
+        linear-gradient(160deg, var(--c1), var(--c2));
+      box-shadow: inset 6px 0 10px -6px rgba(0, 0, 0, .55), inset -1px 0 0 rgba(255, 255, 255, .08);
+      overflow: hidden;
+      backface-visibility: hidden;
+      padding: 22px 20px 18px 26px;
+      display: flex; flex-direction: column; align-items: flex-start;
+      color: var(--gold);
+    }
+    .cover::before { /* 书脊压痕 */
+      content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .35), transparent);
+    }
+    .cover::after { /* 纸纹 + 光泽 */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .14) 50%, transparent 60%) -200% 0 / 250% 100% no-repeat,
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      transition: background-position 1.2s var(--ease);
+    }
+    .item:hover .cover, .item:focus-visible .cover { transform: translateZ(calc(var(--t) / 2)) rotateY(-34deg); }
+    .item:hover .cover::after { background-position: 200% 0, 0 0; }
 
-                
-              </article>
+    .cover .brand { font-family: var(--latin); font-style: italic; font-size: 10px; letter-spacing: .28em; opacity: .7; }
+    .cover .seal {
+      margin-top: 16px; width: 34px; height: 34px; border-radius: 6px;
+      border: 1.5px solid var(--gold); display: grid; place-items: center;
+      font-family: var(--serif); font-weight: 900; font-size: 18px;
+      box-shadow: 0 0 18px rgba(231, 194, 122, .25);
+    }
+    .cover .title {
+      margin-top: 14px; font-family: var(--serif); font-weight: 900;
+      font-size: 46px; letter-spacing: .08em; line-height: 1;
+      color: #f3dba6; text-shadow: 0 1px 0 rgba(0, 0, 0, .35), 0 0 22px rgba(231, 194, 122, .25);
+    }
+    .cover .sub { margin-top: 10px; font-family: var(--serif); font-size: 15px; letter-spacing: .5em; color: rgba(243, 219, 166, .85); }
+    .cover svg { margin-top: auto; width: 100%; height: auto; overflow: visible; }
+    .cover .vols { margin-top: 10px; font-size: 10.5px; letter-spacing: .18em; color: rgba(243, 219, 166, .7); }
+
+    .inner { /* 翻开封面后看到的扉页 */
+      transform: translateZ(calc(var(--t) / 2 - 1px));
+      background: linear-gradient(90deg, #ddd6c6, var(--paper) 12%, var(--paper));
+      color: var(--paper-ink);
+      padding: 34px 18px 20px 30px;
+      display: flex; flex-direction: column;
+      font-family: var(--serif);
+    }
+    .inner .q-label { font-size: 11px; letter-spacing: .3em; color: #9a4a35; }
+    .inner .q { margin-top: 10px; font-size: 14px; line-height: 1.75; font-weight: 600; }
+    .inner .open { margin-top: auto; font-size: 12px; letter-spacing: .2em; color: #9a4a35; }
+
+    .back { transform: translateZ(calc(var(--t) / -2)) rotateY(180deg); background: var(--c2); box-shadow: 0 40px 50px -20px rgba(0, 0, 0, .9); }
+    .spine {
+      left: 0; width: var(--t); right: auto;
+      transform: translateX(calc(var(--t) / -2)) rotateY(-90deg);
+      background: linear-gradient(90deg, rgba(0, 0, 0, .35), rgba(255, 255, 255, .08) 45%, rgba(0, 0, 0, .25)), var(--c2);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 16px 0 14px; border-radius: 3px;
+      color: var(--gold); font-family: var(--serif); font-weight: 700;
+    }
+    .spine .v { writing-mode: vertical-rl; letter-spacing: .35em; font-size: 13px; }
+    .spine .m { font-family: var(--latin); font-style: italic; font-size: 9px; writing-mode: vertical-rl; opacity: .7; letter-spacing: .2em; }
+    .spine i { display: block; width: 60%; height: 1px; background: var(--gold); opacity: .5; }
+    .pages {
+      left: auto; right: 0; width: calc(var(--t) - 4px); top: 4px; bottom: 4px;
+      transform: translateX(calc((var(--t) - 4px) / 2)) rotateY(90deg);
+      background: repeating-linear-gradient(90deg, #efe9dc 0 1px, #d8d0bf 1px 2px);
+      border-radius: 0;
+    }
+    .top {
+      top: 0; bottom: auto; height: calc(var(--t) - 4px); left: 2px; right: 4px;
+      transform: translateY(calc((var(--t) - 4px) / -2)) rotateX(90deg);
+      background: repeating-linear-gradient(180deg, #efe9dc 0 1px, #d8d0bf 1px 2px);
+      border-radius: 0;
+    }
+    .glow { /* 书下的影子 */
+      position: absolute; left: -8%; right: -30%; bottom: -26px; height: 30px;
+      background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent);
+      transform: translateZ(-40px) rotateX(90deg);
+      pointer-events: none;
+    }
+
+    .meta { text-align: center; }
+    .meta .name { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .14em; }
+    .meta .name span { color: var(--gold); }
+    .meta .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .meta .tags b {
+      font-weight: 400; font-size: 11.5px; letter-spacing: .08em; color: var(--ink-2);
+      padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(231, 194, 122, .22);
+      background: rgba(231, 194, 122, .05);
+    }
+    .meta .tags b.soon { color: var(--muted); border-style: dashed; }
+
+    .scroll-hint {
+      margin-top: auto; padding-top: 40px;
+      font-size: 12px; letter-spacing: .3em; color: var(--muted); text-decoration: none;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      animation: rise 1.2s var(--ease) 1.8s both;
+    }
+    .scroll-hint::after { content: ""; width: 1px; height: 38px; background: linear-gradient(var(--gold), transparent); animation: pulse 2.4s ease-in-out infinite; }
+
+    /* ---------- preface ---------- */
+    .preface { padding: 60px 20px 40px; display: flex; justify-content: center; }
+    .letter {
+      position: relative; width: min(760px, 100%);
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E"),
+        var(--paper);
+      color: var(--paper-ink);
+      border-radius: 4px;
+      padding: clamp(36px, 7vw, 72px) clamp(26px, 7vw, 76px);
+      box-shadow: 0 2px 0 #d9d2c2, 0 50px 100px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .04);
+      font-family: var(--serif);
+      transform: rotate(-.4deg);
+    }
+    .letter h2 {
+      margin: 0 0 28px; font-size: 13px; font-weight: 600; letter-spacing: .5em; color: #9a4a35;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .letter h2::after { content: ""; flex: 1; height: 1px; background: #d8d0bf; }
+    .letter p { margin: 0 0 1.25em; font-size: clamp(15.5px, 1.9vw, 17.5px); line-height: 2.05; text-align: justify; letter-spacing: .02em; }
+    .letter p:first-of-type::first-letter {
+      float: left; font-size: 3.4em; line-height: .92; font-weight: 900; margin: .08em .12em 0 0; color: #9a4a35;
+    }
+    .letter blockquote {
+      margin: 1.8em -.4em; padding: .2em 0 .2em 1.2em;
+      border-left: 3px solid #b8452c;
+      font-size: clamp(18px, 2.4vw, 22px); line-height: 1.8; font-weight: 700; color: #2a2522;
+    }
+    .letter .sign { margin-top: 2em; text-align: right; font-size: 14px; color: #6d675d; letter-spacing: .15em; }
+
+    /* ---------- archive ---------- */
+    .archive { padding: 30px 20px 90px; display: flex; justify-content: center; }
+    .old {
+      width: min(760px, 100%);
+      display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
+      padding: 26px 30px; border-radius: 14px; text-decoration: none;
+      border: 1px solid rgba(231, 194, 122, .2);
+      background: linear-gradient(135deg, rgba(231, 194, 122, .06), rgba(255, 255, 255, .015));
+      transition: border-color .4s, background .4s, transform .5s var(--ease);
+    }
+    .old:hover { border-color: rgba(231, 194, 122, .55); background: linear-gradient(135deg, rgba(231, 194, 122, .11), rgba(255, 255, 255, .03)); transform: translateY(-3px); }
+    .old .stamp {
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 1.5px dashed rgba(231, 194, 122, .6);
+      display: grid; place-items: center; text-align: center;
+      font-family: var(--latin); font-style: italic; color: var(--gold); font-size: 13px; line-height: 1.1;
+      transform: rotate(-12deg);
+    }
+    .old .k { font-size: 11.5px; letter-spacing: .3em; color: var(--gold); opacity: .85; }
+    .old .t { margin-top: 6px; font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: .06em; }
+    .old .d { margin-top: 8px; font-family: var(--serif); font-size: 14.5px; color: var(--ink-2); line-height: 1.8; }
+    .old .go { font-size: 22px; color: var(--gold); transition: transform .4s var(--ease); }
+    .old:hover .go { transform: translateX(6px); }
+
+    footer { position: relative; z-index: 1; text-align: center; padding: 0 20px 48px; color: var(--muted); font-size: 12.5px; letter-spacing: .12em; }
+    footer a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid rgba(231, 194, 122, .3); }
+
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @keyframes drop { from { opacity: 0; transform: translateY(-.35em) rotate(-6deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes pulse { 0%, 100% { opacity: .25; transform: scaleY(.6); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+
+    @media (max-width: 820px) {
+      .shelf { flex-direction: column; align-items: center; gap: 40px; }
+      .shelf::after { display: none; }
+      .item { width: 100%; max-width: 360px; flex-direction: row; gap: 18px; align-items: center; }
+      .scene { width: 150px; height: 212px; flex: none; margin: 0; }
+      .book { --t: 26px; }
+      .cover { padding: 14px 12px 12px 18px; }
+      .cover .title { font-size: 32px; }
+      .cover .seal { width: 26px; height: 26px; font-size: 14px; margin-top: 10px; }
+      .cover .sub { font-size: 12px; letter-spacing: .3em; }
+      .cover .vols { display: none; }
+      .inner { padding: 20px 10px 12px 20px; }
+      .inner .q { font-size: 11.5px; line-height: 1.6; }
+      .meta { text-align: left; }
+      .meta .tags { justify-content: flex-start; }
+      .old { grid-template-columns: 1fr auto; }
+      .old .stamp { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">interactive mathematics</div>
+      <h1 aria-label="mathplayground"><span class="w" data-split>math</span><span class="w it" data-split>playground</span></h1>
+      <p class="subtitle">你的数学书，<em>可以不只是一本书</em></p>
+
+      <nav class="shelf" aria-label="书架">
+        <!-- 瞬息 · 微积分 -->
+        <a class="item" href="calculus/" aria-label="瞬息 · 微积分" style="--c1:#24518f;--c2:#132b52">
+          <div class="scene"><div class="book">
+            <div class="face back"></div>
+            <div class="face pages"></div>
+            <div class="face top"></div>
+            <div class="face spine"><span class="m">vol. I–II</span><span class="v">瞬息 · 微积分</span><i></i></div>
+            <div class="face inner">
+              <div class="q-label">终极问题</div>
+              <div class="q">芯片只会加减乘除。按下 sin 37° 的一瞬间，计算器是怎么算出 0.6018150231… 的？</div>
+              <div class="open">翻开 →</div>
             </div>
-          
-          
-        </div>
-        
-          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"/></svg>
-            回到页面顶部
-          </button>
-        
-      </main>
-      
-        <footer class="md-footer">
-  
-    
-      
-      <nav class="md-footer__inner md-grid" aria-label="页脚" >
-        
-        
-          
-          <a href="main/about/" class="md-footer__link md-footer__link--next" aria-label="下一页: 读者须知" rel="next">
-            <div class="md-footer__title">
-              <span class="md-footer__direction">
-                下一页
-              </span>
-              <div class="md-ellipsis">
-                读者须知
-              </div>
+            <div class="face cover">
+              <div class="brand">mathplayground</div>
+              <div class="seal">瞬</div>
+              <div class="title">瞬息</div>
+              <div class="sub">微积分</div>
+              <svg viewBox="0 0 160 70" aria-hidden="true">
+                <g fill="rgba(231,194,122,.16)" stroke="rgba(231,194,122,.45)" stroke-width=".6">
+                  <rect x="14" y="44" width="14" height="22"/><rect x="28" y="30" width="14" height="36"/><rect x="42" y="20" width="14" height="46"/><rect x="56" y="16" width="14" height="50"/><rect x="70" y="20" width="14" height="46"/>
+                </g>
+                <path d="M4 62 C 30 40, 44 8, 70 14 S 120 60, 156 30" fill="none" stroke="#f3dba6" stroke-width="2" stroke-linecap="round"/>
+                <line x1="92" y1="6" x2="150" y2="62" stroke="#ef8a6c" stroke-width="1.4" stroke-dasharray="3 3"/>
+                <circle cx="118" cy="31" r="3.4" fill="#ef8a6c"/>
+              </svg>
+              <div class="vols">卷一 微分 · 卷二 积分</div>
             </div>
-            <div class="md-footer__button md-icon">
-              
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            <div class="glow"></div>
+          </div></div>
+          <div class="meta">
+            <div class="name">瞬息 <span>·</span> 微积分</div>
+            <div class="tags"><b>卷一 · 微分</b><b>卷二 · 积分</b></div>
+          </div>
+        </a>
+
+        <!-- 纵横 · 线性代数 -->
+        <a class="item" href="linear-algebra/" aria-label="纵横 · 线性代数" style="--c1:#1f6b52;--c2:#0f3528">
+          <div class="scene"><div class="book">
+            <div class="face back"></div>
+            <div class="face pages"></div>
+            <div class="face top"></div>
+            <div class="face spine"><span class="m">vol. I–IV</span><span class="v">纵横 · 线性代数</span><i></i></div>
+            <div class="face inner">
+              <div class="q-label">终极问题</div>
+              <div class="q">手机只收到几颗卫星发来的时间信号，怎样算出你在地球上的哪个位置？</div>
+              <div class="open">翻开 →</div>
             </div>
-          </a>
-        
+            <div class="face cover">
+              <div class="brand">mathplayground</div>
+              <div class="seal">纵</div>
+              <div class="title">纵横</div>
+              <div class="sub">线性代数</div>
+              <svg viewBox="0 0 160 70" aria-hidden="true">
+                <g stroke="rgba(231,194,122,.35)" stroke-width=".7">
+                  <path d="M20 66 L52 2 M44 66 L76 2 M68 66 L100 2 M92 66 L124 2 M116 66 L148 2"/>
+                  <path d="M8 60 L150 46 M14 46 L156 32 M20 32 L162 18 M26 18 L168 4"/>
+                </g>
+                <line x1="68" y1="66" x2="84" y2="34" stroke="#f3dba6" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="68" y1="66" x2="116" y2="61" stroke="#ef8a6c" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M84 34 L132 29 L116 61" fill="rgba(231,194,122,.12)" stroke="none"/>
+                <circle cx="132" cy="29" r="3.2" fill="#f3dba6"/>
+              </svg>
+              <div class="vols">变换 · 不变 · 最近 · 空间</div>
+            </div>
+            <div class="glow"></div>
+          </div></div>
+          <div class="meta">
+            <div class="name">纵横 <span>·</span> 线性代数</div>
+            <div class="tags"><b>卷一 · 变换</b><b>卷二 · 不变</b><b>卷三 · 最近</b><b>附卷 · 空间</b></div>
+          </div>
+        </a>
+
+        <!-- 偶然 · 概率论 -->
+        <a class="item" href="probability/" aria-label="偶然 · 概率论" style="--c1:#a43b25;--c2:#561a10">
+          <div class="scene"><div class="book">
+            <div class="face back"></div>
+            <div class="face pages"></div>
+            <div class="face top"></div>
+            <div class="face spine"><span class="m">vol. I–III</span><span class="v">偶然 · 概率论</span><i></i></div>
+            <div class="face inner">
+              <div class="q-label">终极问题</div>
+              <div class="q">AI 检测器亮了红灯——你真的用了 AI 的概率有多大？三个检测器都报警，就能确定了吗？</div>
+              <div class="open">翻开 →</div>
+            </div>
+            <div class="face cover">
+              <div class="brand">mathplayground</div>
+              <div class="seal">偶</div>
+              <div class="title">偶然</div>
+              <div class="sub">概率论</div>
+              <svg viewBox="0 0 160 70" aria-hidden="true">
+                <g fill="rgba(231,194,122,.2)" stroke="rgba(231,194,122,.5)" stroke-width=".6">
+                  <rect x="30" y="60" width="10" height="6"/><rect x="40" y="52" width="10" height="14"/><rect x="50" y="38" width="10" height="28"/><rect x="60" y="22" width="10" height="44"/><rect x="70" y="14" width="10" height="52"/><rect x="80" y="16" width="10" height="50"/><rect x="90" y="26" width="10" height="40"/><rect x="100" y="42" width="10" height="24"/><rect x="110" y="54" width="10" height="12"/><rect x="120" y="61" width="10" height="5"/>
+                </g>
+                <path d="M6 65 C 40 64, 56 8, 80 8 S 120 64, 154 65" fill="none" stroke="#f3dba6" stroke-width="2" stroke-linecap="round"/>
+                <g fill="#ffd2c2"><circle cx="34" cy="20" r="1.8"/><circle cx="48" cy="10" r="1.8"/><circle cx="128" cy="18" r="1.8"/><circle cx="140" cy="34" r="1.8"/><circle cx="20" cy="40" r="1.8"/></g>
+              </svg>
+              <div class="vols">机会 · 无穷 · 分布 · …</div>
+            </div>
+            <div class="glow"></div>
+          </div></div>
+          <div class="meta">
+            <div class="name">偶然 <span>·</span> 概率论</div>
+            <div class="tags"><b>卷一 · 机会</b><b>卷二 · 无穷</b><b>卷三 · 分布</b><b class="soon">卷四 · 平均（写作中）</b></div>
+          </div>
+        </a>
       </nav>
-    
-  
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
-  
-    <div class="md-copyright__highlight">
-      Copyright &copy; LagrangeKMnO4
-    </div>
-  
-  
-    Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
-</footer>
-      
-    </div>
-    <div class="md-dialog" data-md-component="dialog">
-      <div class="md-dialog__inner md-typeset"></div>
-    </div>
-    
-    <script id="__config" type="application/json">{"base": ".", "features": ["navigation.tabs", "navigation.indexes", "navigation.top", "header.autohide", "announce.dismiss", "navigation.footer", "content.code.annotate"], "search": "assets/javascripts/workers/search.dfff1995.min.js", "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}}</script>
-    
-    
-      <script src="assets/javascripts/bundle.dff1b7c8.min.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.0/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-      
-    
-  </body>
+
+      <a class="scroll-hint" href="#preface">写在前面</a>
+    </section>
+
+    <section class="preface" id="preface">
+      <article class="letter reveal">
+        <h2>写在前面</h2>
+        <p>三年前，我基于自己在本科时的学习经验，写了一个简短的《清华大学数学课程学习指南》，本来打算后面持续更新，但一直忙于各种事情。如今时过境迁，数学的研究和学习早已不再是当时的样子，同时，写一本数学书也可以不再是之前的样子。</p>
+        <blockquote>我们希望有这样一本书：既能严肃地系统讲解数学知识，又能像科普视频一样动起来，甚至可以像游戏一样交互。</blockquote>
+        <p>大模型彻底影响了前沿的数学研究，作为曾经希望成为数学研究者的本人，不得不另寻谋生和创造价值的出路。然而值得安慰的是，大模型极大降低了传播知识和学习知识的门槛：在三年之前，我需要学习各种视频剪辑、网页制作、动画制作，查阅各种材料来制作类似的内容；如今，只需要用模型生成一份初稿，由我来进行审阅和微调，就能得到非常精美的数学书籍。</p>
+        <p>目前包含最基本的三门数学内容：微积分、线性代数和概率论，后面会不断进行更新和改进。</p>
+        <div class="sign">— mathplayground</div>
+      </article>
+    </section>
+
+    <section class="archive">
+      <a class="old reveal" href="guide/">
+        <div class="stamp">since<br>2023</div>
+        <div>
+          <div class="k">旧版存档</div>
+          <div class="t">清华大学数学课程学习指南</div>
+          <div class="d">这是三年前的版本，我觉得写的还不错，就留在这里了。</div>
+        </div>
+        <div class="go">→</div>
+      </a>
+    </section>
+  </main>
+
+  <footer>mathplayground · <a href="https://github.com/mathloveyou/mathloveyou.github.io">GitHub</a></footer>
+
+  <script>
+    // 标题逐字落下
+    (function () {
+      var i = 0;
+      document.querySelectorAll('[data-split]').forEach(function (el) {
+        var t = el.textContent; el.textContent = '';
+        for (var k = 0; k < t.length; k++) {
+          var s = document.createElement('span');
+          s.className = 'ch'; s.textContent = t[k]; s.style.setProperty('--i', i++);
+          s.setAttribute('aria-hidden', 'true');
+          el.appendChild(s);
+        }
+      });
+    })();
+
+    // 滚动进入时浮现
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: .15 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+
+    // 背景：漂浮的公式 + 缓慢描出的曲线
+    (function () {
+      var cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W, H, dpr, mx = 0, my = 0;
+      var formulas = [
+        '∫ e^(−x²) dx = √π', 'Av = λv', 'P(A | B)', 'lim Δx→0', 'det A ≠ 0', 'sin 37° ≈ 0.6018',
+        'Σ 1/n² = π²/6', 'E[X]', '∇f', 'e^(iπ) + 1 = 0', 'f′(x)', 'dy/dx', 'σ²', 'Ax = b', 'n!',
+        'P(A∩B) = P(A)P(B)', '∮', 'λ', '∂', '∞', 'π', 'Φ(z)', '(n k)', 'Aᵀ A', 'x̄'
+      ];
+      var glyphs = [], curves = [];
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = cv.clientWidth; H = cv.clientHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function init() {
+        glyphs = [];
+        var n = Math.round(Math.min(34, W * H / 38000));
+        for (var i = 0; i < n; i++) {
+          glyphs.push({
+            t: formulas[i % formulas.length],
+            x: Math.random() * W, y: Math.random() * H,
+            z: .35 + Math.random() * .9,
+            s: 12 + Math.random() * 14,
+            a: .05 + Math.random() * .1,
+            ph: Math.random() * Math.PI * 2
+          });
+        }
+        var cols = ['231,194,122', '110,150,220', '230,110,85'];
+        curves = [0, 1, 2].map(function (k) {
+          return { a: 2 + k, b: 3 + (k % 2), d: Math.random() * 3, col: cols[k], cx: [.18, .82, .5][k], cy: [.3, .62, .9][k], r: [.16, .2, .14][k], speed: .00012 + k * .00003 };
+        });
+      }
+      function frame(t) {
+        ctx.clearRect(0, 0, W, H);
+        var sy = window.scrollY || 0;
+        // 曲线（李萨如图形，慢慢描出又淡去）
+        curves.forEach(function (c) {
+          var R = Math.min(W, H) * c.r, cx = c.cx * W + mx * 12, cy = c.cy * H - sy * .15 + my * 12;
+          var head = t * c.speed * 6.283, len = 2.4;
+          ctx.lineWidth = 1.1;
+          for (var s = 0; s < 120; s++) {
+            var u0 = head - len * s / 120, u1 = head - len * (s + 1) / 120;
+            var al = (1 - s / 120) * .22;
+            ctx.strokeStyle = 'rgba(' + c.col + ',' + al + ')';
+            ctx.beginPath();
+            ctx.moveTo(cx + R * Math.sin(c.a * u0 + c.d), cy + R * Math.sin(c.b * u0));
+            ctx.lineTo(cx + R * Math.sin(c.a * u1 + c.d), cy + R * Math.sin(c.b * u1));
+            ctx.stroke();
+          }
+          ctx.fillStyle = 'rgba(' + c.col + ',.55)';
+          ctx.beginPath(); ctx.arc(cx + R * Math.sin(c.a * head + c.d), cy + R * Math.sin(c.b * head), 2, 0, 7); ctx.fill();
+        });
+        // 公式
+        ctx.textAlign = 'center';
+        glyphs.forEach(function (g) {
+          g.y -= .06 * g.z; if (g.y < -40) { g.y = H + 40; g.x = Math.random() * W; }
+          var x = g.x + mx * 24 * g.z, y = ((g.y - sy * .25 * g.z) % (H + 80) + H + 80) % (H + 80) - 40 + my * 24 * g.z;
+          var al = g.a * (.7 + .3 * Math.sin(t * .0006 + g.ph));
+          ctx.font = 'italic ' + (g.s * g.z).toFixed(1) + 'px Fraunces, Georgia, serif';
+          ctx.fillStyle = 'rgba(236,230,216,' + al.toFixed(3) + ')';
+          ctx.fillText(g.t, x, y);
+        });
+        if (!reduce) requestAnimationFrame(frame);
+      }
+      window.addEventListener('resize', function () { resize(); init(); if (reduce) frame(0); });
+      window.addEventListener('pointermove', function (e) { mx = e.clientX / W - .5; my = e.clientY / H - .5; }, { passive: true });
+      if (reduce) window.addEventListener('scroll', function () { frame(0); }, { passive: true });
+      resize(); init(); requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
 </html>
